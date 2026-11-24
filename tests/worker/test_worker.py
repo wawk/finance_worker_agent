@@ -83,7 +83,7 @@ Return no other text.
 def add_bills_tool_capability(worker):
        bills = worker.bills
        tool = BillsTool(bills)
-       worker.add_tool(tool)
+       worker.tool_box.add(tool)
        return worker
 
 
@@ -133,15 +133,15 @@ def test_finance_worker_can_use_bills_tool():
             bills_list = finance_worker.use_tool(BillsTool.NAME, "list_bills")
             assert len(bills_list) == 3
 
-def test_finance_worker_can_execute_llm_tool_request():
-         finance_worker = add_bills_tool_capability(setup_test())
-         llm_tool_request = {
-                 "tool": "bills_tool",
-                 "function": "list_bills"
-         }
-         result = finance_worker.execute_tool_request(llm_tool_request)
+# def test_finance_worker_can_execute_llm_tool_request():
+#          finance_worker = add_bills_tool_capability(setup_test())
+#          llm_tool_request = {
+#                  "tool": "bills_tool",
+#                  "function": "list_bills"
+#          }
+#          result = finance_worker.execute_tool_request(llm_tool_request)
          
-         assert len(result) == 3
+#          assert len(result) == 3
         
 
 
@@ -166,3 +166,34 @@ def test_finance_worker_uses_bills_tool_to_answer_due_bill_question():
       assert len(result) == 3
 
       assert "Electric Bill" in result
+
+def test_finance_worker_can_answer_due_bill_question_using_tool_data():
+        finance_worker = add_bills_tool_capability(setup_test())
+        
+        llm_response = finance_worker.process(
+                    "What bill is due the soonest this month?"
+        )
+              
+        tool_request = json.loads(llm_response)
+        bill_data = finance_worker.execute_tool_request(tool_request)
+        print(bill_data)
+
+        final_response = finance_worker.process(
+                 f"""
+                        User Question: 
+                        "What bill is due the soonest this month?"
+                        Tool Result: 
+                        {bill_data}
+                        Answer the question.
+                        """
+        ) 
+        
+        print(final_response)
+
+def test_answer():
+        finance_worker = add_bills_tool_capability(setup_test())
+        
+        question = "When is my Electric Bill due?"
+        final_response = finance_worker.answer(question)
+        
+        print(final_response)

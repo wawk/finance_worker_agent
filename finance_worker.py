@@ -2,6 +2,7 @@
 from agents.worker_agent import WorkerAgent
 from providers.provider import Provider
 from bill import Bill
+from prompts.prompt_builder import PromptBuilder
 from bills import Bills
 from dataclasses import asdict
 import os
@@ -26,19 +27,32 @@ class FinanceWorker(WorkerAgent):
                 self.bills = Bills()
                 self.bills.load()
 
-    def get_tool(self, name):
-        if name not in self.tool_registry:
-                return None
-        return self.tool_registry[name]
 
     def use_tool(self, tool_name, func_name):
            tool = self.get_tool(tool_name)
            if tool is not None:
                   return tool.exec(func_name)
-    def execute_tool_request(self, llm_tool_request):
-           tool = self.get_tool(llm_tool_request["tool"])
-           if tool is not None:
-            return tool.exec(llm_tool_request["function"])
+           
+    def answer(self, question):
+           prompt = PromptBuilder().build_tool_selection_prompt(
+                  question,
+                  self.tool_box
+           )
+                         
+           tool_request = json.loads(self.process(prompt))
+           tool_result = self.tool_box.execute(tool_request)
+           
+           
+           return self.process(
+                            f"""
+                                   User Question: 
+                                   {question}
+                                   Tool Result: 
+                                   {tool_result}
+                                   Answer the question.
+                                   """
+                   ) 
+           
                   
 
 

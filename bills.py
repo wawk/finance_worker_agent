@@ -35,6 +35,12 @@ class Bills:
             ]
           with open("data/bills.json", "w") as file:
             json.dump(data, file, indent=4)
+
+    def to_dict_list(self):
+          return [
+                bill.to_dict()
+                for bill in self._bills.values()
+          ]
                    
 
     def load(self):

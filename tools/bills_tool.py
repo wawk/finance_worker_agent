@@ -1,6 +1,5 @@
 from bills import Bills
 from tools.tool import Tool
-from bills import Bills
 
 class BillsTool(Tool):
     NAME = "bills_tool"
@@ -8,10 +7,20 @@ class BillsTool(Tool):
         self,
         bills: Bills
     ):
-        super().__init__(BillsTool.NAME)
+        super().__init__(
+             BillsTool.NAME,
+             "Provides access to bill information.",
+             [
+                  {
+                       "name": "list_bills",
+                       "description": "Returns all registered bills."
+                  }
+             ]
+             )
         self.bills = bills
 
     def list_bills(self):
-        return self.bills.list_bills()
+          return self.bills.to_dict_list()
+           
    
    
