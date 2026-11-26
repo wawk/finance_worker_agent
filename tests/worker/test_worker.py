@@ -9,6 +9,7 @@ from models.worker_spec import WorkerSpec
 from models.message import Message,MessageRole
 from models.provider_spec import ProviderSpec, ProviderType
 from providers.openai_provider import OpenAIProvider
+from prompts.prompt_builder import PromptBuilder
 from datetime import date
 from dataclasses import asdict
 import os
