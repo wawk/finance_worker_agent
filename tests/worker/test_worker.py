@@ -101,28 +101,27 @@ def test_finance_worker_can_answer_questions_about_bills():
 #      response = finance_worker.process("What bills fo I have?")
 #      assert "Electric Bill" in response
 
-def test_finance_worker_can_register_list_bills_tool():
-        finance_worker = setup_test()
-        bills = finance_worker.bills
-        tool = BillsTool(bills)
-        finance_worker.add_tool(tool)
-        assert tool.name in finance_worker.tool_registry
-        bills_tool = finance_worker.tool_registry[tool.name]
-        assert isinstance(bills_tool, BillsTool)
 
-def test_bills_tool_returns_registered_bills():
-      finance_worker = setup_test()
-      bills = finance_worker.bills
-      tool = BillsTool(bills)
-      finance_worker.add_tool(tool)
-      bills_tool = finance_worker.tool_registry[tool.name]
-      bills_list = bills_tool.list_bills()
-      assert len(bills_list) == 3
-      assert  any (
-            bill.name == "Electric Bill"
-            for bill in bills_list
-      )
+def test_tool_box_executes_list_bills():
+    finance_worker = setup_test()
 
+    tool = BillsTool(finance_worker.bills)
+    finance_worker.tool_box.add(tool)
+
+    bills_list = finance_worker.tool_box.execute(
+        {
+            "tool": "bills_tool",
+            "function": "list_bills"
+        }
+    )
+
+    assert len(bills_list) == 3
+    assert any(
+        bill.name == "Electric Bill"
+        for bill in bills_list
+    )
+
+      
 def test_finance_worker_can_find_registered_bills_tool():
             finance_worker = add_bills_tool_capability(setup_test())
             tool = finance_worker.get_tool("bills_tool")
@@ -133,63 +132,7 @@ def test_finance_worker_can_use_bills_tool():
             finance_worker = add_bills_tool_capability(setup_test())
             bills_list = finance_worker.use_tool(BillsTool.NAME, "list_bills")
             assert len(bills_list) == 3
-
-# def test_finance_worker_can_execute_llm_tool_request():
-#          finance_worker = add_bills_tool_capability(setup_test())
-#          llm_tool_request = {
-#                  "tool": "bills_tool",
-#                  "function": "list_bills"
-#          }
-#          result = finance_worker.execute_tool_request(llm_tool_request)
-         
-#          assert len(result) == 3
-        
-
-
-# def test_finance_worker_can_determine_tool_and_function_for_question():
-#          finance_worker = add_bills_tool_capability(setup_test())
-#          tool_name, function_name = finance_worker.determine_tool_call(
-#                  "What bill is due the next this month"
-#          )
-#          assert tool_name == BillsTool.NAME
-#          assert function_name == ""
-
-def test_finance_worker_uses_bills_tool_to_answer_due_bill_question():
-
-      finance_worker = add_bills_tool_capability(setup_test())
-
-      llm_response = finance_worker.process(
-            "What bill is due the soonest this month?"
-      )
-      tool_request = json.loads(llm_response)
-      result = finance_worker.execute_tool_request(tool_request)
-               
-      assert len(result) == 3
-
-      assert "Electric Bill" in result
-
-def test_finance_worker_can_answer_due_bill_question_using_tool_data():
-        finance_worker = add_bills_tool_capability(setup_test())
-        
-        llm_response = finance_worker.process(
-                    "What bill is due the soonest this month?"
-        )
               
-        tool_request = json.loads(llm_response)
-        bill_data = finance_worker.execute_tool_request(tool_request)
-        print(bill_data)
-
-        final_response = finance_worker.process(
-                 f"""
-                        User Question: 
-                        "What bill is due the soonest this month?"
-                        Tool Result: 
-                        {bill_data}
-                        Answer the question.
-                        """
-        ) 
-        
-        print(final_response)
 
 def test_answer():
         finance_worker = add_bills_tool_capability(setup_test())

@@ -29,9 +29,12 @@ class FinanceWorker(WorkerAgent):
 
 
     def use_tool(self, tool_name, func_name):
-           tool = self.get_tool(tool_name)
-           if tool is not None:
-                  return tool.exec(func_name)
+           return self.tool_box.execute(
+                  {
+                         "tool": tool_name,
+                         "function": func_name
+                  }
+           )
            
     def answer(self, question):
            prompt = PromptBuilder().build_tool_selection_prompt(

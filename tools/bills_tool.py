@@ -17,7 +17,12 @@ class BillsTool(Tool):
                   }
              ]
              )
+        
         self.bills = bills
+
+    @classmethod
+    def create(cls, worker):
+         return cls(worker.bills)
 
     def list_bills(self):
           return self.bills.to_dict_list()
