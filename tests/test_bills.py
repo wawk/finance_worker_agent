@@ -1,5 +1,5 @@
-from bills import Bills
-from bill import Bill, Field
+from finance_worker_agent.bills import Bills
+from finance_worker_agent.bill import Bill, Field
 from datetime import date
 import os
 

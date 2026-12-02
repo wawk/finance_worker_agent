@@ -1,5 +1,5 @@
 import json
-from bill import Bill, Field
+from finance_worker_agent.bill import Bill, Field
 from  typing import Any
 
 class Bills:

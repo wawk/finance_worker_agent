@@ -1,4 +1,4 @@
-from bills import Bills
+from finance_worker_agent.bills import Bills
 from tools.tool import Tool
 
 class BillsTool(Tool):

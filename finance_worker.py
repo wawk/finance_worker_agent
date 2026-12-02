@@ -1,12 +1,18 @@
 
 from agents.worker_agent import WorkerAgent
 from providers.provider import Provider
-from bill import Bill
+from finance_worker_agent.bill import Bill
 from prompts.prompt_builder import PromptBuilder
-from bills import Bills
+from finance_worker_agent.bills import Bills
+from tools.tool import Tool
 from dataclasses import asdict
 import os
 import json
+import pkgutil
+import finance_worker_agent.tools
+import importlib
+import inspect
+from tools.tool import Tool
 
 
 
@@ -26,7 +32,34 @@ class FinanceWorker(WorkerAgent):
                         )
                 self.bills = Bills()
                 self.bills.load()
+                self.load_tools()
 
+    def load_tools(self):
+       for module_info in pkgutil.iter_modules(
+              finance_worker_agent.tools.__path__
+       ):
+              module = importlib.import_module(
+                     f"finance_worker_agent.tools.{module_info.name}"
+
+              )
+              for _, cls in inspect.getmembers(
+                     module,
+                     inspect.isclass
+              ):
+                     if not issubclass(cls, Tool):
+                            continue
+
+                     if cls is Tool:
+                            continue
+
+                     if not hasattr(cls, "create"):
+                            continue
+
+                     print( f"discovered: {cls.__name__}")
+                     tool = cls.create(self)
+                     self.tool_box.add(tool)
+              
+              
 
     def use_tool(self, tool_name, func_name):
            return self.tool_box.execute(

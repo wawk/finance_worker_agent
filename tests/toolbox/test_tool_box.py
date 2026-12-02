@@ -1,8 +1,8 @@
 
 from finance_worker import FinanceWorker
-from tools.bills_tool import BillsTool
-from bills import Bills
-from bill import Bill
+from finance_worker_agent.tools.bills_tool import BillsTool
+from finance_worker_agent.bills import Bills
+from finance_worker_agent.bill import Bill
 from kernel.kernel import Kernel
 from models.provider_spec import ProviderSpec, ProviderType
 from factories.worker_agent_factory import WorkerAgentFactory
@@ -11,6 +11,7 @@ from models.worker_spec import WorkerSpec
 from tools.tool_box import ToolBox
 from datetime import date
 import pytest
+import tools
 
 def setup_test():
      spec = ProviderSpec(
@@ -141,4 +142,7 @@ def test_bills_tool_can_create_self():
      assert isinstance(tool, BillsTool)
      assert tool.bills.bills_count == 3
 
-    
+def test_finance_worker_loads_available_tools():
+     worker = setup_test()
+     assert worker.tool_box.has_tool(BillsTool.NAME)
+  

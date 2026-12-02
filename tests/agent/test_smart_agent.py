@@ -1,9 +1,9 @@
 
 from dotenv import load_dotenv
 from finance_worker import FinanceWorker
-from bill import Bill
-from bills import Bills
-from tools.bills_tool import BillsTool
+from finance_worker_agent.bill import Bill
+from finance_worker_agent.bills import Bills
+from finance_worker_agent.tools.bills_tool import BillsTool
 from factories.worker_agent_factory import WorkerAgentFactory
 from kernel.kernel import Kernel
 from models.worker_spec import WorkerSpec
