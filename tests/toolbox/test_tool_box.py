@@ -1,6 +1,7 @@
 
 from finance_worker import FinanceWorker
 from finance_worker_agent.tools.bills_tool import BillsTool
+from finance_worker_agent.tools.mock_finance_tool import MockFinanceTool
 from finance_worker_agent.bills import Bills
 from finance_worker_agent.bill import Bill
 from kernel.kernel import Kernel
@@ -145,4 +146,23 @@ def test_bills_tool_can_create_self():
 def test_finance_worker_loads_available_tools():
      worker = setup_test()
      assert worker.tool_box.has_tool(BillsTool.NAME)
+
+def  test_finance_worker_loads_multiple_tools():
+     worker = setup_test()
+     assert worker.tool_box.has_tool(BillsTool.NAME)
+     assert worker.tool_box.has_tool(MockFinanceTool.NAME)
+
+def test_discovered_tool_can_be_executed():
+     worker = setup_test()
+
+     result = worker.tool_box.execute(
+         {
+             "tool": MockFinanceTool.NAME,
+             "function": "do_nothing"
+         }
+     )
+
+     assert result == "I told you I do NOTHING!"
+
+    
   

@@ -6,17 +6,18 @@ from prompts.prompt_builder import PromptBuilder
 from finance_worker_agent.bills import Bills
 from tools.tool import Tool
 from dataclasses import asdict
+from tool_discovery import ToolDiscovery
 import os
 import json
 import pkgutil
 import finance_worker_agent.tools
 import importlib
 import inspect
-from tools.tool import Tool
 
 
 
 class FinanceWorker(WorkerAgent):
+    TOOLS_PACKAGE = finance_worker_agent.tools
     def __init__(
             self, 
             name: str, 
@@ -35,29 +36,31 @@ class FinanceWorker(WorkerAgent):
                 self.load_tools()
 
     def load_tools(self):
-       for module_info in pkgutil.iter_modules(
-              finance_worker_agent.tools.__path__
-       ):
-              module = importlib.import_module(
-                     f"finance_worker_agent.tools.{module_info.name}"
+            for tool in ToolDiscovery().discover(self):
+                   self.tool_box.add(tool)
+           
+       # for module_info in pkgutil.iter_modules(
+       #        finance_worker_agent.tools.__path__
+       # ):
+       #        module = importlib.import_module(
+       #               f"finance_worker_agent.tools.{module_info.name}"
 
-              )
-              for _, cls in inspect.getmembers(
-                     module,
-                     inspect.isclass
-              ):
-                     if not issubclass(cls, Tool):
-                            continue
+       #        )
+       #        for _, cls in inspect.getmembers(
+       #               module,
+       #               inspect.isclass
+       #        ):
+       #               if not issubclass(cls, Tool):
+       #                      continue
 
-                     if cls is Tool:
-                            continue
+       #               if cls is Tool:
+       #                      continue
 
-                     if not hasattr(cls, "create"):
-                            continue
+       #               if not hasattr(cls, "create"):
+       #                      continue
 
-                     print( f"discovered: {cls.__name__}")
-                     tool = cls.create(self)
-                     self.tool_box.add(tool)
+       #               tool = cls.create(self)
+       #               self.tool_box.add(tool)
               
               
 
