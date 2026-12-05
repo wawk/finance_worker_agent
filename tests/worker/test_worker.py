@@ -5,9 +5,9 @@ from finance_worker_agent.bills import Bills
 from finance_worker_agent.tools.bills_tool import BillsTool
 from factories.worker_agent_factory import WorkerAgentFactory
 from kernel.kernel import Kernel
-from models.worker_spec import WorkerSpec
-from models.message import Message,MessageRole
-from models.provider_spec import ProviderSpec, ProviderType
+from platform_core.models.worker_spec import WorkerSpec
+from platform_core.models.message import Message,MessageRole
+from platform_core.models.provider_spec import ProviderSpec, ProviderType
 from providers.openai_provider import OpenAIProvider
 from prompts.prompt_builder import PromptBuilder
 from datetime import date
@@ -115,16 +115,17 @@ def test_tool_box_executes_list_bills():
         }
     )
 
+
     assert len(bills_list) == 3
     assert any(
-        bill.name == "Electric Bill"
-        for bill in bills_list
+        "Electric Bill" in line["name"]
+        for line in bills_list
     )
 
       
 def test_finance_worker_can_find_registered_bills_tool():
             finance_worker = add_bills_tool_capability(setup_test())
-            tool = finance_worker.get_tool("bills_tool")
+            tool = finance_worker.tool_box.tools.get("bills_tool")
             assert tool is not None
             assert isinstance(tool, BillsTool)
 

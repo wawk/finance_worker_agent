@@ -1,12 +1,12 @@
 
-from agents.worker_agent import WorkerAgent
+from platform_core.agents.worker_agent import WorkerAgent
 from providers.provider import Provider
 from finance_worker_agent.bill import Bill
 from prompts.prompt_builder import PromptBuilder
 from finance_worker_agent.bills import Bills
-from tools.tool import Tool
+from platform_core.tools.tool import Tool
 from dataclasses import asdict
-from tool_discovery import ToolDiscovery
+from platform_core.tools.tool_discovery  import ToolDiscovery
 import os
 import json
 import pkgutil
@@ -34,34 +34,6 @@ class FinanceWorker(WorkerAgent):
                 self.bills = Bills()
                 self.bills.load()
                 self.load_tools()
-
-    def load_tools(self):
-            for tool in ToolDiscovery().discover(self):
-                   self.tool_box.add(tool)
-           
-       # for module_info in pkgutil.iter_modules(
-       #        finance_worker_agent.tools.__path__
-       # ):
-       #        module = importlib.import_module(
-       #               f"finance_worker_agent.tools.{module_info.name}"
-
-       #        )
-       #        for _, cls in inspect.getmembers(
-       #               module,
-       #               inspect.isclass
-       #        ):
-       #               if not issubclass(cls, Tool):
-       #                      continue
-
-       #               if cls is Tool:
-       #                      continue
-
-       #               if not hasattr(cls, "create"):
-       #                      continue
-
-       #               tool = cls.create(self)
-       #               self.tool_box.add(tool)
-              
               
 
     def use_tool(self, tool_name, func_name):
@@ -134,10 +106,11 @@ class FinanceWorker(WorkerAgent):
                total = self.bills.bills_total
                bill_lines =  ""
                for  bill in self.list_bills():
+                     
                   bill_lines += (
-                    f" - {bill.name}: "
-                    f"${bill.amount:.2f} "
-                    f"{bill.due_date}\n"
+                    f" - {bill["name"]}: "
+                    f"${bill["amount"]:.2f} "
+                    f"{bill["due_date"]}\n"
                                   )
            
                MOCK_BILL_SUMMARY = f"""

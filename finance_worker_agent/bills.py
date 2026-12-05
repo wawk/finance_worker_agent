@@ -59,7 +59,7 @@ class Bills:
         return bill_name in self._bills
 
     def list_bills(self):
-          return list(self._bills)
+          return self.to_dict_list()
 
     def update(
                 self, 

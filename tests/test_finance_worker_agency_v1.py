@@ -3,7 +3,7 @@ from finance_worker_agent.bill import Bill
 from finance_worker_agent.bills import Bills
 from factories.worker_agent_factory import WorkerAgentFactory
 from kernel.kernel import Kernel
-from models.worker_spec import WorkerSpec
+from platform_core.models.worker_spec import WorkerSpec
 from datetime import date
 from dataclasses import asdict
 import os
@@ -49,6 +49,7 @@ def test_finance_worker_can_summarize_bills():
      summary = finance_agent.get_bill_summary()
 
      assert summary is not None
+     
      assert "3 bills" in summary
      assert "$416.00" in summary
      assert "Electric Bill" in summary

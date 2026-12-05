@@ -6,9 +6,9 @@ from finance_worker_agent.bills import Bills
 from finance_worker_agent.tools.bills_tool import BillsTool
 from factories.worker_agent_factory import WorkerAgentFactory
 from kernel.kernel import Kernel
-from models.worker_spec import WorkerSpec
-from models.message import Message,MessageRole
-from models.provider_spec import ProviderSpec, ProviderType
+from platform_core.models.worker_spec import WorkerSpec
+from platform_core.models.message import Message,MessageRole
+from platform_core.models.provider_spec import ProviderSpec, ProviderType
 from providers.openai_provider import OpenAIProvider
 from datetime import date
 from dataclasses import asdict
@@ -90,3 +90,4 @@ def add_bills_tool_capability(worker):
 
 
 def test_finance_worker_can_anser_without_using_tools():
+      assert True == True

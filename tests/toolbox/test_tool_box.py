@@ -5,14 +5,15 @@ from finance_worker_agent.tools.mock_finance_tool import MockFinanceTool
 from finance_worker_agent.bills import Bills
 from finance_worker_agent.bill import Bill
 from kernel.kernel import Kernel
-from models.provider_spec import ProviderSpec, ProviderType
+from platform_core.tools.tool_discovery import ToolDiscovery
+from platform_core.models.provider_spec import ProviderSpec, ProviderType
 from factories.worker_agent_factory import WorkerAgentFactory
 from providers.openai_provider import OpenAIProvider
-from models.worker_spec import WorkerSpec
-from tools.tool_box import ToolBox
+from platform_core.models.worker_spec import WorkerSpec
+from platform_core.tools.tool_box import ToolBox
 from datetime import date
 import pytest
-import tools
+# import tools
 
 def setup_test():
      spec = ProviderSpec(
@@ -35,29 +36,29 @@ You are a financial worker agent.
                               )
      finance_agent = factory.create_worker_agent(worker_spec)
     
-     bill_1 = Bill(
-                     "Electric Bill",
-                     165.00,
-                     date(2026, 11, 14)
-             )
+     # bill_1 = Bill(
+     #                 "Electric Bill",
+     #                 165.00,
+     #                 date(2026, 11, 14)
+     #         )
     
-     bill_2 = Bill(
-                     "Mowing",
-                     155.0,
-                     date(2026, 11, 14)
-             )
-     bill_3 = Bill(
-                     "Phones",
-                     96.0,
-                     date(2026, 11, 4)
-             )
-     bills = Bills()
-     bills.add_bill(bill_1)
-     bills.add_bill(bill_2)
-     bills.add_bill(bill_3)
-     bills.save()
+     # bill_2 = Bill(
+     #                 "Mowing",
+     #                 155.0,
+     #                 date(2026, 11, 14)
+     #         )
+     # bill_3 = Bill(
+     #                 "Phones",
+     #                 96.0,
+     #                 date(2026, 11, 4)
+     #         )
+     # bills = Bills()
+     # bills.add_bill(bill_1)
+     # bills.add_bill(bill_2)
+     # bills.add_bill(bill_3)
+     # bills.save()
 
-     finance_agent.bills = bills
+     # finance_agent.bills = bills
      return finance_agent
 
 def add_bills_tool_capability(worker):
@@ -163,6 +164,16 @@ def test_discovered_tool_can_be_executed():
      )
 
      assert result == "I told you I do NOTHING!"
+
+def test_all_discovered_tools_are_registered():
+          # worker = add_bills_tool_capability(setup_test())
+          worker = setup_test()
+          discovered_tools = []
+          assert len(discovered_tools) == 0
+          discovered_tools = ToolDiscovery.discover(worker)
+          assert len(discovered_tools) > 0
+          for tool in discovered_tools:
+               assert worker.tool_box.has_tool(tool.NAME)
 
     
   

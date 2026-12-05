@@ -3,7 +3,7 @@ from finance_worker import FinanceWorker
 from finance_worker_agent.bill import Bill
 from factories.worker_agent_factory import WorkerAgentFactory
 from kernel.kernel import Kernel
-from models.worker_spec import WorkerSpec
+from platform_core.models.worker_spec import WorkerSpec
 from datetime import date
 from dataclasses import asdict
 import os

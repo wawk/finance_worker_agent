@@ -1,4 +1,4 @@
-from tools.tool import Tool
+from platform_core.tools.tool import Tool
 
 class MockFinanceTool(Tool):
      NAME = "mock_finance_tool"

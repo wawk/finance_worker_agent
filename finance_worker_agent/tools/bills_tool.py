@@ -1,5 +1,5 @@
 from finance_worker_agent.bills import Bills
-from tools.tool import Tool
+from platform_core.tools.tool import Tool
 
 class BillsTool(Tool):
     NAME = "bills_tool"
@@ -27,5 +27,3 @@ class BillsTool(Tool):
     def list_bills(self):
           return self.bills.to_dict_list()
            
-   
-   
