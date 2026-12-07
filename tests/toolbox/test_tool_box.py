@@ -4,11 +4,11 @@ from finance_worker_agent.tools.bills_tool import BillsTool
 from finance_worker_agent.tools.mock_finance_tool import MockFinanceTool
 from finance_worker_agent.bills import Bills
 from finance_worker_agent.bill import Bill
-from kernel.kernel import Kernel
+from platform_core.kernel.kernel import Kernel
 from platform_core.tools.tool_discovery import ToolDiscovery
 from platform_core.models.provider_spec import ProviderSpec, ProviderType
-from factories.worker_agent_factory import WorkerAgentFactory
-from providers.openai_provider import OpenAIProvider
+from platform_core.factories.worker_agent_factory import WorkerAgentFactory
+from platform_core.providers.openai_provider import OpenAIProvider
 from platform_core.models.worker_spec import WorkerSpec
 from platform_core.tools.tool_box import ToolBox
 from datetime import date

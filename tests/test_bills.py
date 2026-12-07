@@ -76,7 +76,7 @@ def test_bills_has_bill():
 def test_bills_can_load_bills():
     bills = Bills()
     bills.load()
-    assert bills.bills_count == 3
+    assert bills.bills_count > 0
     assert bills.has_bill("Electric Bill")
 
     

@@ -4,12 +4,12 @@ from finance_worker import FinanceWorker
 from finance_worker_agent.bill import Bill
 from finance_worker_agent.bills import Bills
 from finance_worker_agent.tools.bills_tool import BillsTool
-from factories.worker_agent_factory import WorkerAgentFactory
-from kernel.kernel import Kernel
+from platform_core.factories.worker_agent_factory import WorkerAgentFactory
+from platform_core.kernel.kernel import Kernel
 from platform_core.models.worker_spec import WorkerSpec
 from platform_core.models.message import Message,MessageRole
 from platform_core.models.provider_spec import ProviderSpec, ProviderType
-from providers.openai_provider import OpenAIProvider
+from platform_core.providers.openai_provider import OpenAIProvider
 from datetime import date
 from dataclasses import asdict
 import os

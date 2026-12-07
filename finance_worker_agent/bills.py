@@ -8,6 +8,7 @@ class Bills:
 
     def add_bill(self, bill):
         self._bills[bill.name] = bill
+        self.save()
 
     def remove_bill(self, bill_name):
         removed_bill = self._bills.pop(bill_name, None)

@@ -1,8 +1,8 @@
 
 from platform_core.agents.worker_agent import WorkerAgent
-from providers.provider import Provider
+from platform_core.providers.provider import Provider
 from finance_worker_agent.bill import Bill
-from prompts.prompt_builder import PromptBuilder
+from platform_core.prompts.prompt_builder import PromptBuilder
 from finance_worker_agent.bills import Bills
 from platform_core.tools.tool import Tool
 from dataclasses import asdict
@@ -45,6 +45,16 @@ class FinanceWorker(WorkerAgent):
            )
            
     def answer(self, question):
+           understanding = self.understand(question)
+           if not understanding["required_tools"]:
+              response = self.process(question)
+
+              print("DIRECT RESPONSE:")
+              print(repr(response))
+
+              return response
+       #     if not understanding["required_tools"]:
+       #            return self.process(question)
            prompt = PromptBuilder().build_tool_selection_prompt(
                   question,
                   self.tool_box
