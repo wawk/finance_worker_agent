@@ -10,12 +10,13 @@ from platform_core.models.message import Message,MessageRole
 from platform_core.models.provider_spec import ProviderSpec, ProviderType
 from platform_core.providers.openai_provider import OpenAIProvider
 from platform_core.prompts.prompt_builder import PromptBuilder
+from platform_core.models.personality_spec import PersonalitySpec
 from datetime import date
 from dataclasses import asdict
 import os
 import json
 
-def setup_test():
+def setup_test ( personality = None):
      spec = ProviderSpec(
           ProviderType.OPENAI,
           "OpenAI",
@@ -26,6 +27,7 @@ def setup_test():
      factory = WorkerAgentFactory(kernel)
      worker_spec = WorkerSpec(
                                   "Rachel",
+                                  personality,
                                   system_prompt = """
 You are a financial worker agent.
 
@@ -142,3 +144,18 @@ def test_answer():
         final_response = finance_worker.answer(question)
         
         print(final_response)
+
+def test_personality_spec_in_worker():
+       rachel = PersonalitySpec(
+              name="Rachel",
+              description =  """
+              You are warm, encouraging , patient, supportive and friendly female.
+              You enoy teaching while helping.
+              You explain thing clearly with a quirky wit.
+            """
+       )
+       worker = setup_test(rachel)
+       question = "who are you"
+       response = worker.answer(question)
+
+       print(response)
