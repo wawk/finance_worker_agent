@@ -1,0 +1,14 @@
+{
+    "identity": {
+        "name": "Steve"
+    },
+    "preferences": {
+        "favorite_color": "green",
+        "explanation_style": "clear, step-by-step",
+        "activity": "working on budget"
+    },
+    "personal_facts": [
+        "lives in Brewer, Maine"
+    ],
+    "learned_observations": []
+}
