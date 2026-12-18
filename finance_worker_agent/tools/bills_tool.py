@@ -28,6 +28,13 @@ class BillsTool(Tool):
                         "due_date must use YYYY-MM-DD format."
                     ),
                 },
+                {
+                    "name": "remove_bill",
+                    "description": (
+                        "Removes an existing bill from the bill registry."
+                        "Use this when a user asks to remove a bill."
+                    ),
+                },
             ],
         )
 
@@ -50,3 +57,7 @@ class BillsTool(Tool):
         converted_date = date.fromisoformat(due_date)
         updated_bill = self.bills.update(name, Field.DUE_DATE, converted_date)
         return updated_bill is not None
+
+    def remove_bill(self, name: str):
+        self.bills.remove_bill(name)
+        return not self.bills.has_bill(name)
